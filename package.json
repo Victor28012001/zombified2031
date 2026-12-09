@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "<% name %>",
+  "name": "zombified2031",
   "version": "0.0.0",
   "license": "BSD-3-Clause",
   "type": "module",
@@ -8,8 +8,9 @@
     "build": "vite build",
     "deploy": "npm run test:types && npm run lint && devvit upload",
     "dev": "devvit playtest",
+    "dev:browser": "vite --host 127.0.0.1",
     "launch": "npm run deploy && devvit publish",
-    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "lint": "eslint src",
     "login": "devvit login",
     "prettier": "prettier --write .",
     "test:types": "tsc --build",

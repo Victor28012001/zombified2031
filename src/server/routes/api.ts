@@ -5,6 +5,7 @@ import type {
   IncrementResponse,
   InitResponse,
 } from '../../shared/api';
+import { campaign } from './campaign';
 
 type ErrorResponse = {
   status: 'error';
@@ -12,6 +13,7 @@ type ErrorResponse = {
 };
 
 export const api = new Hono();
+api.route('/campaign', campaign);
 
 api.get('/init', async (c) => {
   const { postId } = context;

@@ -1,35 +1,51 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link rel="stylesheet" type="text/css" href="game.css" />
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
-    />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="full-screen" content="yes" />
-    <meta name="x5-fullscreen" content="true" />
-    <meta name="360-fullscreen" content="true" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#141713" />
+    <title>Zombified 2031 — Daily Camp Run</title>
+    <link rel="stylesheet" href="game.css" />
   </head>
   <body>
-    <canvas id="bg"></canvas>
-    <div class="overlay">
-      <h1 class="title" id="title"></h1>
-      <p class="description">Edit <span class="code">src/client/splash.ts</span> to get started.</p>
-      <div class="counter-row">
-        <!-- Counter buttons removed. Value updated programmatically. -->
-        <span class="counter-value" id="counter-value">0</span>
+    <header id="info">ZOMBIFIED <span>2031</span></header>
+    <section id="round-hud" aria-label="Campaign status">
+      <div id="daily-label">DAILY CAMP RUN</div>
+      <div class="hud-stats">
+        <span id="objective">Quota 8</span>
+        <span id="ammo">Ammo 11,680</span>
       </div>
-      <footer class="footer">
-        <div class="docs-link" tabindex="0" id="docs-link">Docs</div>
-        <span class="divider">|</span>
-        <div class="docs-link" tabindex="0" id="playtest-link">r/Devvit</div>
-        <span class="divider">|</span>
-        <div class="docs-link" tabindex="0" id="discord-link">Discord</div>
-      </footer>
-    </div>
-    <script type="module" src="game.ts" defer></script>
+      <div class="oxygen-row">
+        <span>OXYGEN</span>
+        <span id="oxygen-time">02:00</span>
+      </div>
+      <div class="oxygen-track" role="progressbar" aria-label="Oxygen remaining" aria-valuemin="0" aria-valuemax="120" id="oxygen-track">
+        <span id="oxygen-fill"></span>
+      </div>
+      <div id="campaign-progress">CAMPAIGN DAY 1 / 730 · STREAK 0</div>
+      <button type="button" id="return-base" hidden>Return to base</button>
+    </section>
+    <p id="game-status" aria-live="polite">Loading campaign...</p>
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <nav id="virtual-controls" aria-label="Touch controls">
+      <div class="d-pad">
+        <button type="button" data-key="KeyW" class="pad-up" aria-label="Move forward">▲</button>
+        <button type="button" data-key="KeyA" class="pad-left" aria-label="Move left">◀</button>
+        <button type="button" data-key="KeyS" class="pad-down" aria-label="Move backward">▼</button>
+        <button type="button" data-key="KeyD" class="pad-right" aria-label="Move right">▶</button>
+      </div>
+      <button type="button" id="fire-button" aria-label="Fire weapon">FIRE</button>
+    </nav>
+
+    <section id="base-overlay" hidden aria-labelledby="base-title">
+      <div class="base-card">
+        <p class="eyebrow">SAFE SIDE OF THE BARRICADE</p>
+        <h1 id="base-title">Ready for the hunt?</h1>
+        <p id="base-details">Eight infected are due today. Every shot costs one round.</p>
+        <button type="button" id="start-hunt" disabled>Open the gate</button>
+      </div>
+    </section>
+    <script type="module" src="game.ts"></script>
   </body>
 </html>

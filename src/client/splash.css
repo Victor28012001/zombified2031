@@ -1,86 +1,117 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f5f0e5;
+  background: #141713;
+}
+
 * {
   box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-  color: #000000;
 }
 
-.app {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
-  gap: 16px;
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgb(101 112 74 / 25%), transparent 58%),
+    #141713;
 }
 
-.snoo {
-  object-fit: contain;
-  width: 50%;
-  max-width: 250px;
-  margin: 0 auto;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.title {
-  font-size: 1.5em;
-  font-weight: bold;
+.splash {
+  width: min(100%, 560px);
+  padding: clamp(20px, 5vw, 44px);
+  border: 1px solid rgb(245 240 229 / 14%);
+  border-radius: 18px;
+  background: rgb(25 29 23 / 88%);
+  box-shadow: 0 18px 70px rgb(0 0 0 / 35%);
   text-align: center;
 }
 
-.description {
-  font-size: 1em;
-  text-align: center;
-  color: #5c6c74;
+.brand-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  place-items: center;
+  transform: rotate(-8deg);
+  border: 2px solid #e58b43;
+  border-radius: 15px;
+  color: #e58b43;
+  font-size: 19px;
+  font-weight: 900;
 }
 
-.code {
-  background-color: #e5ebee;
-  padding: 2px 4px;
-  border-radius: 4px;
+.eyebrow {
+  margin: 0;
+  color: #e58b43;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 9px 0;
+  font-size: clamp(30px, 8vw, 48px);
+  line-height: 1.05;
+}
+
+h1 span {
+  color: #e58b43;
+}
+
+.tagline {
+  max-width: 340px;
+  margin: 12px auto 20px;
+  color: #d3d0c8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.challenge {
+  margin: 0 0 14px;
+  color: #aaa99f;
+  font-size: 12px;
+}
+
+#challenge-date {
+  color: #f5f0e5;
+  font-weight: 700;
 }
 
 .start-button {
-  background-color: #d93900;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  border: none;
-  padding: 6px 16px;
-  height: 28px;
-  font-size: 1.1em;
-  border-radius: 12px;
+  min-width: 190px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: #e58b43;
+  color: #171913;
+  font-size: 14px;
+  font-weight: 900;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 140ms ease, transform 140ms ease;
 }
 
-.footer {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 12px;
-  font-size: 0.8em;
-  color: #666666;
+.start-button:hover {
+  transform: translateY(-1px);
+  background: #f0a45f;
 }
 
-.docs-link {
-  cursor: pointer;
+.start-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
-.divider {
-  color: rgba(0, 0, 0, 0.1);
+.hint {
+  margin: 13px 0 0;
+  color: #99998f;
+  font-size: 11px;
 }
